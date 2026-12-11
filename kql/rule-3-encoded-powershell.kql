@@ -1,0 +1,8 @@
+// LAB - Encoded PowerShell command
+// MITRE ATT&CK: Execution, T1059.001 PowerShell
+// Runs every 5 minutes over the last 1 hour. Alert if any result.
+SecurityEvent
+| where EventID == 4688
+| where NewProcessName endswith "\\powershell.exe" or NewProcessName endswith "\\pwsh.exe"
+| where CommandLine matches regex @"(?i)\s-(e|enc|encodedcommand)\s"
+| project TimeGenerated, Computer, Account, CommandLine

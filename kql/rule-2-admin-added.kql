@@ -1,0 +1,7 @@
+// LAB - User added to local Administrators
+// MITRE ATT&CK: Persistence, T1136 Create Account
+// Runs every 5 minutes over the last 1 hour. Alert if any result.
+SecurityEvent
+| where EventID == 4732
+| where TargetUserName == "Administrators"
+| project TimeGenerated, Computer, AddedBy = SubjectAccount, MemberSid

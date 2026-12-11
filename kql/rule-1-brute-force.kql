@@ -1,0 +1,7 @@
+// LAB - Brute force: 5+ failed logons on one account
+// MITRE ATT&CK: Credential Access, T1110 Brute Force
+// Runs every 5 minutes over the last 1 hour. Alert if any result.
+SecurityEvent
+| where EventID == 4625
+| summarize Attempts = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by TargetAccount, Computer
+| where Attempts >= 5
